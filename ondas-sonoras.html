@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!-- saved from url=(0096)https://id-preview-%2D3d5d61bd-2813-4edf-92be-7a0e5cb39bb3.lovable.app/juegos/ondas-sonoras.html -->
+<html lang="es" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ondas sonoras: intensidad y efecto Doppler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./css2-1.css" rel="stylesheet">
+<style>
+:root{--bg:#eef2f4;--surf:#fff;--ink:#14232e;--mute:#51636f;--line:#cbd5db;--a:#0b7a86;--b:#c77b00;--ok:#1b7f4b;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b23;--surf:#172732;--ink:#e6eef2;--mute:#9db0bb;--line:#2b4050;--a:#4cc3cf;--b:#f0b04a;--ok:#5fd69a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0f1b23;--surf:#172732;--ink:#e6eef2;--mute:#9db0bb;--line:#2b4050;--a:#4cc3cf;--b:#f0b04a;--ok:#5fd69a;--bad:#ff8a80}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Source Serif 4",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3,.tab,.num,button{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:8px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px}
+h2{font-size:22px;margin:0 0 6px}h3{font-size:17px;margin:18px 0 6px}
+nav{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tab{background:none;border:0;color:var(--mute);font-size:16px;font-weight:500;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--a);border-color:var(--a);font-weight:700}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.eq{font-style:italic;font-size:20px;text-align:center;padding:10px 6px;overflow-x:auto;white-space:nowrap}
+.eq b{font-style:normal}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:15px;margin-top:12px}
+label output{color:var(--a);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;padding:6px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.res{display:flex;flex-wrap:wrap;gap:10px}
+.res div{flex:1 1 140px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.num{font-size:26px;font-weight:700;color:var(--a);line-height:1.1}
+.res small{color:var(--mute);display:block}
+.gauge{position:relative;height:34px;margin:14px 0 26px;border-radius:6px;background:linear-gradient(90deg,#3aa6b0,#e3b341 65%,#c0392b)}
+.gauge i{position:absolute;top:-6px;width:4px;height:46px;background:var(--ink);border-radius:2px;transition:left .15s}
+.gauge span{position:absolute;top:38px;font-size:12px;color:var(--mute);transform:translateX(-50%);font-family:system-ui,sans-serif}
+.note{border-left:4px solid var(--b);padding:4px 12px;margin:12px 0;color:var(--ink)}
+canvas{width:100%;height:260px;display:block;background:var(--surf);border:1px solid var(--line);border-radius:10px}
+.btn{background:var(--a);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:15px;cursor:pointer;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06222a}}
+.btn.alt{background:none;color:var(--a);border:2px solid var(--a)}
+.opt{display:block;width:100%;text-align:left;background:var(--surf);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surf))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--surf))}
+.tag{display:inline-block;font-family:"Bricolage Grotesque",sans-serif;font-size:13px;color:var(--mute)}
+.src{color:var(--mute);font-size:14px;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.scroll{overflow-x:auto}
+figure{margin:16px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mute);font-size:14px;margin-top:6px;text-align:center}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+.sa{stroke:var(--a);fill:none;stroke-width:2}.sb{stroke:var(--b);fill:none;stroke-width:2.5}.fa{fill:var(--a)}.fb{fill:var(--b)}.sm{stroke:var(--mute);fill:none;stroke-width:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Ondas sonoras: intensidad y efecto Doppler</h1>
+<p class="sub">Serway y Jewett, capítulo 17, secciones 17.3 y 17.4. Lee, mueve los deslizadores y comprueba lo que aprendiste.</p>
+<nav role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-p="p1">Intensidad</button>
+<button class="tab" role="tab" aria-selected="false" data-p="p2">Efecto Doppler</button>
+<button class="tab" role="tab" aria-selected="false" data-p="p3">Quiz</button>
+</nav>
+
+<section id="p1" class="panel on">
+<h2>Intensidad de ondas sonoras</h2>
+<p>Una onda sonora transporta energía. La <b>intensidad</b> es la potencia que atraviesa cada metro cuadrado perpendicular a la propagación.</p>
+<div class="box eq"><b>I</b> = 𝒫 / A &nbsp;&nbsp;→&nbsp;&nbsp; I = ½ ρ v (ω s<sub>máx</sub>)² = (ΔP<sub>máx</sub>)² / (2ρv)</div>
+<p>De dónde sale: cada capa de aire oscila con MAS, la energía potencial por longitud de onda iguala a la cinética (E<sub>λ</sub> = ½ ρAω²s²<sub>máx</sub>λ), y como pasa una longitud de onda por periodo, 𝒫 = E<sub>λ</sub>/T con λ/T = v. La intensidad crece con el <b>cuadrado</b> de la amplitud: duplicarla cuadruplica I.</p>
+
+<figure><svg viewBox="0 0 600 160" role="img" aria-label="Pistón empujando aire en un tubo y formando compresiones"><rect x="60" y="40" width="500" height="70" class="sm"></rect><rect x="36" y="34" width="22" height="82" class="fb"></rect><path d="M20 75h14M26 69l-6 6 6 6" class="sb"></path><g class="fa" opacity=".35"><rect x="110" y="41" width="50" height="68"></rect><rect x="270" y="41" width="50" height="68"></rect><rect x="430" y="41" width="50" height="68"></rect></g><path d="M135 128h160M135 122v12M295 122v12" class="sm"></path><text x="215" y="150" text-anchor="middle">λ (una longitud de onda)</text><path d="M500 75h50M542 69l8 6-8 6" class="sa"></path><text x="525" y="100" text-anchor="middle">v</text><text x="47" y="28" text-anchor="middle">pistón</text><text x="135" y="34" text-anchor="middle">compresión</text><text x="295" y="34" text-anchor="middle">compresión</text></svg><figcaption>El pistón oscila con MAS y empuja el aire: la energía viaja con la onda, atravesando el área A del tubo.</figcaption></figure>
+<h3>Fuente puntual: ley del cuadrado inverso</h3>
+<figure><svg viewBox="0 0 600 230" role="img" aria-label="Ondas esféricas y ley del cuadrado inverso"><g class="sm"><path d="M80 115L330 25M80 115L330 205M80 115L340 115"></path></g><circle cx="80" cy="115" r="60" class="sa" stroke-dasharray="0"></circle><circle cx="80" cy="115" r="120" class="sa" opacity=".7"></circle><circle cx="80" cy="115" r="180" class="sa" opacity=".45"></circle><circle cx="80" cy="115" r="8" class="fb"></circle><text x="80" y="145" text-anchor="middle">fuente</text><text x="125" y="108">r</text><text x="185" y="108">2r</text><text x="245" y="108">3r</text><rect x="400" y="95" width="20" height="20" class="fa"></rect><rect x="440" y="75" width="40" height="40" class="fa" opacity=".7"></rect><rect x="500" y="55" width="60" height="60" class="fa" opacity=".45"></rect><text x="410" y="135" text-anchor="middle">A</text><text x="460" y="135" text-anchor="middle">4A</text><text x="530" y="135" text-anchor="middle">9A</text><text x="410" y="155" text-anchor="middle">I</text><text x="460" y="155" text-anchor="middle">I/4</text><text x="530" y="155" text-anchor="middle">I/9</text><text x="480" y="185" text-anchor="middle">La misma potencia se reparte en más área</text></svg><figcaption>Frentes de onda esféricos: al duplicar r el área se cuadruplica y la intensidad cae a la cuarta parte.</figcaption></figure>
+<div class="box eq"><b>I</b> = 𝒫<sub>prom</sub> / (4π r²) &nbsp;&nbsp;&nbsp; β = 10 log (I / I<sub>0</sub>), &nbsp; I<sub>0</sub> = 10<sup>−12</sup> W/m²</div>
+<div class="box">
+<label for="pw">Potencia de la fuente <output id="pwo">79.4 W</output></label>
+<input id="pw" type="range" min="-1" max="3" step="0.05" value="1.9">
+<label for="rd">Distancia a la fuente <output id="rdo">3.02 m</output></label>
+<input id="rd" type="range" min="-0.3" max="2" step="0.02" value="0.48">
+<div class="res" style="margin-top:14px">
+<div><span class="num" id="oI">0.693</span><small>Intensidad I (W/m²)</small></div>
+<div><span class="num" id="oB">118.4</span><small>Nivel sonoro β (dB)</small></div>
+<div><span class="num" id="oS" style="font-size: 17px;">sirena o concierto de rock</span><small>Se parece a</small></div>
+</div>
+<div class="gauge" id="gauge"><i id="needle" style="left: 78.9386%;"></i><span style="left: 0%;">0 dB</span><span style="left: 20%;">30 dB</span><span style="left: 40%;">60 dB</span><span style="left: 60%;">90 dB</span><span style="left: 80%;">120 dB</span><span style="left: 100%;">150 dB</span></div>
+<div id="warn" class="note">Sobre 90 dB una exposición prolongada exige protección auditiva.</div>
+</div>
+<p><b>Ejemplo 17.3.</b> Con 𝒫 = 80 W a 3 m: I = 80 / (4π·3²) = 0.707 W/m², cerca del umbral del dolor. Prueba 80 W y 3 m arriba.</p>
+
+<figure><svg viewBox="0 0 600 150" role="img" aria-label="Escala de decibeles con ejemplos"><defs><lineargradient id="gr"><stop offset="0" stop-color="#3aa6b0"></stop><stop offset=".65" stop-color="#e3b341"></stop><stop offset="1" stop-color="#c0392b"></stop></lineargradient></defs><rect x="30" y="70" width="540" height="16" rx="8" fill="url(#gr)"></rect><g font-size="28" text-anchor="middle"><text x="30" y="50" style="font-size:26px">🍃</text><text x="138" y="50" style="font-size:26px">🤫</text><text x="246" y="50" style="font-size:26px">🗣️</text><text x="354" y="50" style="font-size:26px">🚗</text><text x="462" y="50" style="font-size:26px">🎸</text><text x="570" y="50" style="font-size:26px">✈️</text></g><g text-anchor="middle"><text x="30" y="110">10 dB</text><text x="138" y="110">30 dB</text><text x="246" y="110">50 dB</text><text x="354" y="110">80 dB</text><text x="462" y="110">120 dB</text><text x="570" y="110">150 dB</text><text x="30" y="128">hojas</text><text x="138" y="128">susurro</text><text x="246" y="128">conversación</text><text x="354" y="128">tránsito</text><text x="462" y="128">concierto</text><text x="570" y="128">jet</text></g></svg><figcaption>Niveles sonoros de la Tabla 17.2. El umbral de dolor está en 120 dB.</figcaption></figure>
+<h3>Reglas rápidas de decibeles</h3>
+<div class="box scroll"><table>
+<tbody><tr><th>Cambio en I</th><th>Cambio en β</th></tr>
+<tr><td>× 2</td><td>+3 dB</td></tr><tr><td>× 10</td><td>+10 dB (≈ doble de sonoridad)</td></tr><tr><td>× 100</td><td>+20 dB</td></tr><tr><td>Duplicar la distancia</td><td>−6 dB (I cae a ¼)</td></tr></tbody></table></div>
+<p><b>Ejemplo 17.4.</b> Una máquina da 2.0×10⁻⁷ W/m², es decir 53 dB. Dos máquinas dan 56 dB, solo 3 dB más. Para duplicar la sonoridad (+10 dB) se necesitan 10 máquinas.</p>
+<p><b>Sonoridad ≠ intensidad.</b> La intensidad es física (W/m²); la sonoridad es percepción y depende también de la frecuencia. El oído cubre de 20 Hz a 20 000 Hz, y a bajas frecuencias e intensidades es poco sensible: por eso al bajar el volumen se pierden primero los graves.</p>
+</section>
+
+<section id="p2" class="panel">
+<h2>Efecto Doppler</h2>
+<p>La frecuencia que detectas cambia cuando fuente y observador se mueven uno respecto al otro. Una ambulancia suena más aguda al acercarse y más grave al alejarse.</p>
+<div class="box eq"><b>f′</b> = f · (v + v<sub>O</sub>) / (v − v<sub>S</sub>)</div>
+<div class="note"><b>Signos:</b> v<sub>O</sub> es positiva si el observador se mueve <i>hacia</i> la fuente; v<sub>S</sub> es positiva si la fuente se mueve <i>hacia</i> el observador. Si se alejan, negativa. Acercarse siempre sube la frecuencia: si tu resultado no lo cumple, revisa los signos.</div>
+<figure><svg viewBox="0 0 600 230" role="img" aria-label="Ambulancia en movimiento con frentes de onda comprimidos delante y estirados detrás"><g class="sa"><circle cx="310" cy="115" r="30"></circle><circle cx="290" cy="115" r="60" opacity=".85"></circle><circle cx="270" cy="115" r="90" opacity=".65"></circle><circle cx="250" cy="115" r="120" opacity=".45"></circle></g><rect x="315" y="103" width="52" height="26" rx="5" class="fb"></rect><path d="M341 108v16M333 116h16" stroke="#fff" stroke-width="4"></path><path d="M375 115h40M407 109l8 6-8 6" class="sb"></path><text x="395" y="100" text-anchor="middle">v_S</text><text x="500" y="112" text-anchor="middle" style="font-size:28px">🧍</text><text x="500" y="140" text-anchor="middle">λ′ menor: sonido agudo</text><text x="90" y="112" text-anchor="middle" style="font-size:28px">🧍</text><text x="90" y="140" text-anchor="middle">λ′ mayor: sonido grave</text></svg><figcaption>La fuente avanza a la derecha: los frentes se juntan delante y se separan detrás.</figcaption></figure>
+<p>Observador móvil: la longitud de onda no cambia, pero choca con más frentes por segundo. Fuente móvil: avanza v<sub>S</sub>T en cada periodo y comprime (o estira) λ. La rapidez de la onda v solo depende del medio.</p>
+
+<div class="box">
+<div class="grid">
+<div><label for="md">Medio</label><select id="md"><option value="343">Aire (343 m/s)</option><option value="1533">Agua (1 533 m/s)</option></select></div>
+<div><label for="fs">Frecuencia emitida f <output id="fso">600 Hz</output></label><input id="fs" type="range" min="100" max="2000" step="10" value="600"></div>
+<div><label for="vs">Rapidez de la fuente v<sub>S</sub> <output id="vso">120 m/s</output></label><input id="vs" type="range" min="0" max="700" step="1" value="120"></div>
+<div><label for="vo">Observador v<sub>O</sub> (+ hacia la fuente) <output id="voo">0 m/s</output></label><input id="vo" type="range" min="-100" max="100" step="1" value="0"></div>
+</div>
+<canvas id="cv" aria-label="Frentes de onda de una fuente en movimiento hacia la derecha" width="562" height="243"></canvas>
+<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="pp">Pausar</button><button class="btn alt" id="rs">Reiniciar</button><span class="tag" style="align-self:center">La fuente (círculo) se mueve a la derecha. Los círculos son frentes de onda.</span></div>
+<div class="res" style="margin-top:14px">
+<div><span class="num" id="fA">923</span><small>f′ delante de la fuente (Hz)</small></div>
+<div><span class="num" id="fB">444</span><small>f′ detrás de la fuente (Hz)</small></div>
+<div><span class="num" id="lm">0.372 / 0.772</span><small>Longitud de onda delante / detrás (m)</small></div>
+</div>
+<div id="mach" class="note">Mach 0.35. Los frentes se comprimen delante y se separan detrás.</div>
+</div>
+
+<h3>Ejemplos del libro</h3>
+<p><b>17.5 Radio-reloj que cae.</b> Fuente de 600 Hz que se aleja con v<sub>S</sub> = gt = 17.2 m/s: f′ = 343 / (343 + 17.2) · 600 = 571 Hz.</p>
+<p><b>17.6 Submarinos.</b> A emite 1 400 Hz (8 m/s), B va a 9 m/s, v = 1 533 m/s. Acercándose: 1 416 Hz. Alejándose: 1 385 Hz. El eco que vuelve a A aplica Doppler dos veces y da 1 432 Hz, el principio del radar de velocidad.</p>
+<h3>Lo que más confunde</h3>
+<p>El Doppler no depende de la distancia, sino de la rapidez relativa. Un tren que se aproxima a rapidez constante: la intensidad sube, la frecuencia se mantiene. Al pasar, la frecuencia baja de golpe a otro valor constante.</p>
+<h3>Ondas de choque</h3>
+<figure><svg viewBox="0 0 600 230" role="img" aria-label="Cono de onda de choque de un avión supersónico"><g class="sa" opacity=".6"><circle cx="410" cy="115" r="35"></circle><circle cx="340" cy="115" r="70"></circle><circle cx="270" cy="115" r="105"></circle><circle cx="200" cy="115" r="140"></circle></g><path d="M480 115L170 20M480 115L170 210" class="sb"></path><path d="M440 115A40 40 0 0 0 446 96" class="sm"></path><text x="425" y="112" text-anchor="end">θ</text><path d="M455 115l25-7 25 7-25 7z" class="fb"></path><path d="M470 112l-8-18h10zM470 118l-8 18h10z" class="fb"></path><text x="520" y="160" text-anchor="middle">v_S = 2v</text><text x="520" y="180" text-anchor="middle">sen θ = v/v_S = ½</text><text x="520" y="200" text-anchor="middle">θ = 30°</text></svg><figcaption>Cuando v_S &gt; v los frentes se acumulan y su envolvente es un cono: la onda de choque.</figcaption></figure>
+<p>Si v<sub>S</sub> &gt; v, los frentes se amontonan en un cono con sen θ = v / v<sub>S</sub>. Sube v<sub>S</sub> por encima de la rapidez del sonido en el simulador para verlo.</p>
+</section>
+
+<section id="p3" class="panel">
+<h2>Quiz</h2>
+<div class="box" id="quiz"><span class="tag">Pregunta 1 de 6</span><h3 style="margin-top:4px">Si la distancia a una fuente puntual se triplica, la intensidad…</h3><button class="opt" data-i="0">se divide entre 3</button><button class="opt" data-i="1">se divide entre 9</button><button class="opt" data-i="2">se divide entre 6</button><button class="opt" data-i="3">se multiplica por 9</button><div id="fb"></div></div>
+</section>
+
+<p class="src">Contenido basado en Serway y Jewett, Física para ciencias e ingeniería, cap. 17. Cálculos con v = 343 m/s y ρ = 1.20 kg/m³ en el aire.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// Pestañas
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p));
+  if(t.dataset.p==='p2')sizeCv();
+}));
+// ---- Intensidad ----
+const REF=[[0,'umbral de audición'],[10,'hojas meciéndose'],[30,'un susurro'],[40,'zumbido de mosquito'],[50,'conversación normal'],[70,'una aspiradora'],[80,'tránsito congestionado'],[100,'transporte subterráneo'],[120,'sirena o concierto de rock'],[130,'martillo hidráulico'],[150,'avión jet cercano']];
+const fmt=x=>x>=0.01&&x<1000?x.toPrecision(3):x.toExponential(2).replace('e',' ×10^').replace('^+','^').replace(/\^(-?\d+)/,(m,e)=>'^'+e).replace(/\^(-?)(\d+)/,(m,s,d)=>(s?'⁻':'')+[...d].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''));
+function intens(){
+  const P=Math.pow(10,+$('pw').value),r=Math.pow(10,+$('rd').value);
+  $('pwo').textContent=P.toPrecision(3)+' W';$('rdo').textContent=r.toPrecision(3)+' m';
+  const I=P/(4*Math.PI*r*r),B=10*Math.log10(I/1e-12);
+  $('oI').textContent=fmt(I);$('oB').textContent=B.toFixed(1);
+  let n=REF[0];REF.forEach(x=>{if(Math.abs(x[0]-B)<Math.abs(n[0]-B))n=x});
+  $('oS').textContent=n[1];$('oS').style.fontSize='17px';
+  $('needle').style.left=Math.max(0,Math.min(100,B/150*100))+'%';
+  $('warn').textContent=B>=120?'Por encima del umbral del dolor (120 dB): riesgo de daño auditivo.':B>=90?'Sobre 90 dB una exposición prolongada exige protección auditiva.':B<0?'Por debajo del umbral de audición: no se oye.':'Nivel seguro para exposiciones normales.';
+}
+const g=$('gauge');[0,30,60,90,120,150].forEach(v=>{const s=document.createElement('span');s.style.left=v/150*100+'%';s.textContent=v+' dB';g.appendChild(s)});
+['pw','rd'].forEach(i=>$(i).addEventListener('input',intens));intens();
+// ---- Doppler ----
+const cv=$('cv'),cx=cv.getContext('2d');let W=600,H=260,waves=[],sx=0,tAcc=0,last=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C=110,TE=0.5;
+function sizeCv(){const d=devicePixelRatio||1;W=cv.clientWidth||600;H=260;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);reset();draw()}
+function reset(){waves=[];tAcc=0;sx=params().vs===0?W/2:40}
+function params(){const v=+$('md').value;return{v,f:+$('fs').value,vs:+$('vs').value,vo:+$('vo').value}}
+function readout(){
+  const p=params();$('fso').textContent=p.f+' Hz';$('vso').textContent=p.vs+' m/s';$('voo').textContent=p.vo+' m/s';
+  if(p.vs<p.v){
+    const a=(p.v+p.vo)/(p.v-p.vs)*p.f,b=(p.v+p.vo)/(p.v+p.vs)*p.f;
+    $('fA').textContent=a.toFixed(0);$('fB').textContent=b.toFixed(0);
+    $('lm').textContent=((p.v-p.vs)/p.f).toFixed(3)+' / '+((p.v+p.vs)/p.f).toFixed(3);
+    $('mach').textContent=p.vs===0?'Fuente en reposo: f′ solo cambia si el observador se mueve.':'Mach '+(p.vs/p.v).toFixed(2)+'. Los frentes se comprimen delante y se separan detrás.';
+  }else{
+    $('fA').textContent='—';$('fB').textContent=(p.v+p.vo)/(p.v+p.vs)*p.f>0?((p.v+p.vo)/(p.v+p.vs)*p.f).toFixed(0):'—';$('lm').textContent='— / '+((p.v+p.vs)/p.f).toFixed(3);
+    const th=Math.asin(p.v/p.vs)*180/Math.PI;
+    $('mach').textContent='Fuente supersónica (Mach '+(p.vs/p.v).toFixed(2)+'): se forma una onda de choque con sen θ = v/v_S, θ = '+th.toFixed(1)+'°. Delante de la fuente no hay frecuencia Doppler.';
+  }
+}
+function draw(){
+  const p=params(),sp=Math.min(p.vs/p.v*C,C*4);
+  cx.clearRect(0,0,W,H);cy=H/2;
+  const col=getComputedStyle(document.documentElement);
+  const A=col.getPropertyValue('--a').trim(),B=col.getPropertyValue('--b').trim(),M=col.getPropertyValue('--mute').trim(),K=col.getPropertyValue('--ink').trim();
+  cx.lineWidth=1.6;
+  waves.forEach(w=>{const r=C*(tAcc-w.t);if(r<=0)return;cx.globalAlpha=Math.max(0.15,1-r/420);cx.strokeStyle=A;cx.beginPath();cx.arc(w.x,cy,r,0,7);cx.stroke()});
+  cx.globalAlpha=1;
+  if(p.vs>p.v){const th=Math.asin(p.v/p.vs);cx.strokeStyle=B;cx.lineWidth=2.5;[1,-1].forEach(s=>{cx.beginPath();cx.moveTo(sx,cy);cx.lineTo(sx-Math.cos(th)*320,cy+s*Math.sin(th)*320);cx.stroke()})}
+  cx.fillStyle=B;cx.beginPath();cx.arc(sx,cy,9,0,7);cx.fill();
+  cx.fillStyle=K;cx.font='13px sans-serif';cx.textAlign='center';
+  cx.fillText('Observador detrás',70,H-10);cx.fillText('Observador delante',W-80,H-10);
+  cx.fillStyle=M;[28,W-28].forEach(x=>{cx.fillRect(x-5,cy-5,10,10)});
+}
+function loop(ts){
+  if(!last)last=ts;const dt=Math.min((ts-last)/1000,0.05);last=ts;
+  if(run){const p=params(),sp=Math.min(p.vs/p.v*C,C*4);tAcc+=dt;sx+=sp*dt;
+    if(!waves.length||tAcc-waves[waves.length-1].t>=TE)waves.push({t:tAcc,x:sx});
+    waves=waves.filter(w=>C*(tAcc-w.t)<460);
+    if(sx>W+40&&p.vs>0){reset()}
+    draw()}
+  requestAnimationFrame(loop)}
+['md','fs','vs','vo'].forEach(i=>$(i).addEventListener('input',()=>{
+  if(i==='md'){const v=+$('md').value;$('vs').max=Math.round(v*2);$('vs').value=Math.min($('vs').value,v*2)}
+  readout();if(i==='vs'||i==='md')reset();draw()}));
+$('pp').onclick=()=>{run=!run;$('pp').textContent=run?'Pausar':'Reanudar'};
+$('rs').onclick=()=>{reset();draw()};
+if(!run)$('pp').textContent='Reanudar';
+readout();addEventListener('resize',sizeCv);sizeCv();requestAnimationFrame(loop);
+// ---- Quiz ----
+const Q=[
+ ['Si la distancia a una fuente puntual se triplica, la intensidad…',['se divide entre 3','se divide entre 9','se divide entre 6','se multiplica por 9'],1,'I = 𝒫/(4πr²), así que I ∝ 1/r². Con 3r, I′ = I/9.'],
+ ['La intensidad aumenta 1 000 veces. ¿Cuánto sube el nivel sonoro?',['3 dB','10 dB','30 dB','1 000 dB'],2,'Δβ = 10 log(1000) = 30 dB.'],
+ ['Un observador se aleja de una fuente en reposo. La frecuencia detectada…',['sube','baja','no cambia','depende de la distancia'],1,'v_O es negativa, entonces f′ = f(v − v_O)/v es menor que f.'],
+ ['Un avión vuela a v_S = 2v. El semiángulo del cono de choque es…',['60°','45°','30°','90°'],2,'sen θ = v/v_S = 0.5, así que θ = 30°.'],
+ ['Un tren se aproxima a rapidez constante sin llegar aún. Escuchas que…',['la intensidad y la frecuencia suben','la intensidad sube y la frecuencia se mantiene','la intensidad baja y la frecuencia sube','ambas se mantienen'],1,'La intensidad crece al acercarse, pero f′ depende de la rapidez relativa, que es constante.'],
+ ['Una máquina produce 53 dB. Con dos máquinas idénticas, el nivel es…',['106 dB','56 dB','63 dB','55 dB'],1,'Se duplica I: Δβ = 10 log 2 ≈ 3 dB.']
+];
+let qi=0,sc=0;
+function showQ(){
+  const el=$('quiz');
+  if(qi>=Q.length){el.innerHTML='<h3>Resultado: '+sc+' de '+Q.length+'</h3><p>'+(sc===Q.length?'Dominas los dos temas.':'Repasa las reglas de decibeles y la convención de signos del Doppler, y vuelve a intentarlo.')+'</p><button class="btn" id="again">Repetir quiz</button>';
+    $('again').onclick=()=>{qi=0;sc=0;showQ()};return}
+  const q=Q[qi];
+  el.innerHTML='<span class="tag">Pregunta '+(qi+1)+' de '+Q.length+'</span><h3 style="margin-top:4px">'+q[0]+'</h3>'+q[1].map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'<div id="fb"></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('ok')});
+    if(i===q[2])sc++;else b.classList.add('bad');
+    $('fb').innerHTML='<div class="note"><b>'+(i===q[2]?'Correcto.':'No es esa.')+'</b> '+q[3]+'</div><button class="btn" id="nx">'+(qi===Q.length-1?'Ver resultado':'Siguiente')+'</button>';
+    $('nx').onclick=()=>{qi++;showQ()}});
+}
+showQ();
+window.addEventListener('message',e=>{if(e.data&&e.data.type==='onda-theme')document.documentElement.dataset.theme=e.data.theme});
+</script>
+
+
+</body></html>

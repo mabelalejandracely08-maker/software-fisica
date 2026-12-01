@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="es"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="./Ondas Sonoras · Intensidad y Efecto Doppler_files/styles-DvLCnoEG.css" data-precedence="default"/><link rel="stylesheet" href="./Ondas Sonoras · Intensidad y Efecto Doppler_files/css2.css" data-precedence="default"/><title>Ondas Sonoras · Intensidad y Efecto Doppler</title><meta name="author" content="Lovable"/><meta name="twitter:site" content="@Lovable"/><meta name="description" content="Plataforma interactiva de Física Universitaria (Serway, cap. 17): intensidad del sonido, decibelios, efecto Doppler, laboratorios, ejercicios y evaluación."/><meta property="og:title" content="Ondas Sonoras · Intensidad y Efecto Doppler"/><meta property="og:description" content="Plataforma interactiva de Física Universitaria (Serway, cap. 17): intensidad del sonido, decibelios, efecto Doppler, laboratorios, ejercicios y evaluación."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+<style>
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg) !important;
+		color: var(--badge-text) !important;
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow) !important;
+		font-size: 12px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
+	}
+
+	#lovable-badge.closing {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	#lovable-badge-cta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--badge-gap);
+		box-sizing: border-box;
+		padding: 4px var(--badge-padding) 0;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
+
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
+
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
+
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
+
+	#lovable-badge-text {
+		line-height: 1;
+	}
+
+	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
+	   makes that the flex baseline so the text aligns to it on any system font. */
+	#lovable-badge-logo {
+		position: relative;
+		display: block;
+		width: 52px;
+		height: 12px;
+	}
+
+	#lovable-badge-logo svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
+
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
+
+	#lovable-badge-close:focus {
+		outline: none;
+	}
+
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
+
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
+
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge,
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+	.media-figure {
+		margin: 1rem 0 0;
+		padding: 0.65rem;
+		border-radius: calc(var(--radius) + 8px);
+		border: 1px solid var(--border);
+		background: var(--card);
+		box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+		overflow: hidden;
+	}
+
+	.media-figure--hero {
+		margin: 0;
+		padding: 0.5rem;
+		border-radius: calc(var(--radius) + 12px);
+		box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -4px rgba(0, 0, 0, 0.05);
+	}
+
+	.media-figure--lab {
+		margin: 1rem auto;
+		max-width: 48rem;
+	}
+
+	.media-frame {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: calc(var(--radius) + 4px);
+		background: color-mix(in oklab, var(--muted) 45%, transparent);
+		overflow: hidden;
+	}
+
+	.media-link {
+		display: block;
+		width: 100%;
+		border-radius: calc(var(--radius) + 4px);
+		overflow: hidden;
+		transition: transform 0.2s ease;
+	}
+
+	.media-link:hover {
+		transform: scale(1.01);
+	}
+
+	.media-link:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+
+	.media-img {
+		display: block;
+		width: 100%;
+		height: auto;
+		object-fit: contain;
+		border-radius: calc(var(--radius) + 4px);
+	}
+
+	.media-img--lab {
+		max-height: 460px;
+		margin-inline: auto;
+	}
+
+	.media-img--portrait {
+		width: auto;
+		max-width: 100%;
+		max-height: 380px;
+		margin-inline: auto;
+	}
+
+	.media-caption {
+		margin-top: 0.55rem;
+		padding-inline: 0.35rem;
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--muted-foreground);
+		text-align: center;
+	}
+</style>
+<meta name="twitter:title" content="Ondas Sonoras · Intensidad y Efecto Doppler"><meta name="twitter:description" content="Plataforma interactiva de Física Universitaria (Serway, cap. 17): intensidad del sonido, decibelios, efecto Doppler, laboratorios, ejercicios y evaluación."><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_6w3xnm6g7z95kavjwfwxnt28m7/0dd706c5ade0af88de5bd94ae614019e_1796131057227.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_6w3xnm6g7z95kavjwfwxnt28m7/0dd706c5ade0af88de5bd94ae614019e_1796131057227.png"></head><body><!--$--><div class="min-h-screen"><header class="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md"><div class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"><nav class="flex min-w-0 gap-2 overflow-x-auto"><a href="#intensidad" class="shrink-0 rounded-full bg-m1 px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">Intensidad</a><a href="#doppler" class="shrink-0 rounded-full bg-m2 px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">Doppler</a><a href="#formulario" class="shrink-0 rounded-full bg-m3 px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">Formulario</a><a href="#laboratorios" class="shrink-0 rounded-full bg-m4 px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">Labs</a><a href="#ejercicios" class="shrink-0 rounded-full bg-m5 px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">Ejercicios</a><a href="#evaluacion" class="shrink-0 rounded-full bg-m6 px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">Evaluación</a><a href="#juegos" class="shrink-0 rounded-full bg-m3 px-3 py-1 text-sm font-semibold transition hover:-translate-y-0.5">Minijuego</a></nav><button aria-label="Cambiar a modo noche" class="relative inline-flex h-9 w-16 shrink-0 items-center rounded-full border border-border bg-m5 px-1 transition-colors"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-card shadow-sm transition-transform "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun h-4 w-4" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></span></button></div></header><main id="top" class="mx-auto max-w-6xl px-4"><section class="grid items-center gap-8 py-14 lg:grid-cols-2"><div><p class="mb-3 inline-block rounded-full bg-m5 px-3 py-1 text-sm font-bold">Física Universitaria · Serway &amp; Jewett, cap. 17</p><h1 class="text-5xl font-bold leading-tight sm:text-6xl">Ondas sonoras: <span class="rounded-2xl bg-m1 px-2">intensidad</span> y <span class="rounded-2xl bg-m2 px-2">efecto Doppler</span></h1><p class="mt-5 text-lg text-muted-foreground">Hola, soy tu docente de física. Juntos vamos a entender qué es, por qué ocurre, cómo se deduce y dónde se aplica cada idea, con laboratorios que puedes manipular, ejercicios guiados y un minijuego para poner a prueba lo aprendido.</p><div class="mt-6 flex flex-wrap gap-3"><a href="#intensidad" class="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-md">Empezar a aprender</a><a href="#juegos" class="rounded-full bg-m3 px-6 py-3 font-semibold">🎮 Ir al juego</a></div></div><div class="animate-floaty"><figure class="media-figure media-figure--hero"><img src="./imagenes para el sofware/Portada.png" alt="Infografía de portada sobre ondas sonoras: intensidad, fórmula del efecto Doppler, fuentes en movimiento y aplicaciones" width="1536" height="1024" class="media-img" loading="eager" fetchpriority="high" decoding="async"></figure></div></section><div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-6"><a href="#intensidad" class="rounded-3xl bg-m1 p-4 transition hover:-translate-y-1 hover:shadow-md"><p class="text-sm font-bold text-muted-foreground">Nivel <!-- -->1</p><p class="font-display text-lg font-semibold">Intensidad</p></a><a href="#doppler" class="rounded-3xl bg-m2 p-4 transition hover:-translate-y-1 hover:shadow-md"><p class="text-sm font-bold text-muted-foreground">Nivel <!-- -->2</p><p class="font-display text-lg font-semibold">Doppler</p></a><a href="#formulario" class="rounded-3xl bg-m3 p-4 transition hover:-translate-y-1 hover:shadow-md"><p class="text-sm font-bold text-muted-foreground">Nivel <!-- -->3</p><p class="font-display text-lg font-semibold">Formulario</p></a><a href="#laboratorios" class="rounded-3xl bg-m4 p-4 transition hover:-translate-y-1 hover:shadow-md"><p class="text-sm font-bold text-muted-foreground">Nivel <!-- -->4</p><p class="font-display text-lg font-semibold">Labs</p></a><a href="#ejercicios" class="rounded-3xl bg-m5 p-4 transition hover:-translate-y-1 hover:shadow-md"><p class="text-sm font-bold text-muted-foreground">Nivel <!-- -->5</p><p class="font-display text-lg font-semibold">Ejercicios</p></a><a href="#evaluacion" class="rounded-3xl bg-m6 p-4 transition hover:-translate-y-1 hover:shadow-md"><p class="text-sm font-bold text-muted-foreground">Nivel <!-- -->6</p><p class="font-display text-lg font-semibold">Evaluación</p></a></div><section id="intensidad" class="scroll-mt-24 py-12"><div class="rounded-[2rem] bg-m1 p-6 sm:p-10"><div class="mb-6 flex items-center gap-4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card text-3xl shadow-sm">🔊</span><div class="min-w-0"><p class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Módulo 1 · Serway 17.3</p><h2 class="text-3xl font-semibold sm:text-4xl">Intensidad de las ondas sonoras periódicas</h2></div></div><p class="mb-6 max-w-3xl text-lg">Una onda sonora transporta energía sin transportar materia. La intensidad nos dice cuánta de esa energía atraviesa cada metro cuadrado por segundo. Vamos paso a paso.</p><div class="grid gap-4 lg:grid-cols-2"><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>1. ¿Qué es?</summary><div class="mt-3 space-y-2 leading-relaxed"><p>La <b>intensidad</b> <i>I</i> es la potencia promedio que transporta la onda por unidad de área perpendicular a la dirección de propagación:</p><div class="my-3"><div class="eq border border-border">I = 𝒫<sub>prom</sub> / A</div><p class="mt-1 text-center text-sm text-muted-foreground">Unidades: W/m²</p></div><p>En un sonido periódico las partículas del medio oscilan con <b>amplitud de desplazamiento</b> <i>s</i><sub>máx</sub> y la presión fluctúa con <b>amplitud de presión</b> Δ<i>P</i><sub>máx</sub>. Ambas descripciones son equivalentes y están desfasadas 90°: donde el desplazamiento es cero, la variación de presión es máxima.</p><div class="my-3"><div class="eq border border-border">s(x,t) = s<sub>máx</sub> cos(kx − ωt)    ΔP = ΔP<sub>máx</sub> sen(kx − ωt)</div></div></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>2. ¿Por qué ocurre?</summary><div class="mt-3 space-y-2 leading-relaxed"><p>Cada capa de aire empuja a la siguiente: hace trabajo sobre ella. Esa transferencia continua de energía cinética y potencial (compresión) es la potencia de la onda.</p><p>Al alejarse de la fuente, la misma potencia se reparte en superficies cada vez mayores; por eso el sonido &quot;se debilita&quot; aun sin pérdidas por fricción.</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/Compresiones y rarefacciones.png" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/Compresiones y rarefacciones.png" alt="Diagrama de compresiones y rarefacciones de una onda sonora en aire" width="1672" height="941" class="media-img" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Compresiones y rarefacciones: propagación de variaciones de presión en el aire.</figcaption></figure></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>3. ¿Cómo se deduce?</summary><div class="mt-3 space-y-2 leading-relaxed"><p>Un elemento de aire de masa <i>dm = ρA dx</i> tiene velocidad ∂s/∂t = ω s<sub>máx</sub> sen(kx − ωt). Su energía cinética promediada en un periodo, sumada a la potencial (que en promedio es igual), da:</p><div class="my-3"><div class="eq border border-border">E<sub>λ</sub> = ½ ρ A (ω s<sub>máx</sub>)² λ</div></div><p>Esa energía avanza una longitud de onda λ cada periodo T, así que 𝒫 = E<sub>λ</sub>/T = ½ρA(ωs<sub>máx</sub>)² v. Dividiendo por A:</p><div class="my-3"><div class="eq border border-border">I = ½ ρ v (ω s<sub>máx</sub>)²</div><p class="mt-1 text-center text-sm text-muted-foreground">Intensidad en función del desplazamiento</p></div><p>Como ΔP<sub>máx</sub> = ρ v ω s<sub>máx</sub>, sustituimos:</p><div class="my-3"><div class="eq border border-border">I = (ΔP<sub>máx</sub>)² / (2ρv)</div><p class="mt-1 text-center text-sm text-muted-foreground">Intensidad en función de la presión</p></div></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>4. Ley del inverso del cuadrado</summary><div class="mt-3 space-y-2 leading-relaxed"><p>Una fuente puntual que emite potencia 𝒫 por igual en todas direcciones reparte su energía sobre esferas de área 4πr²:</p><div class="my-3"><div class="eq border border-border">I = 𝒫<sub>prom</sub> / (4π r²)  ⇒  I₁/I₂ = r₂² / r₁²</div></div><p>Duplicar la distancia reduce la intensidad a la cuarta parte (≈ −6 dB). Como I ∝ s<sub>máx</sub>², la amplitud cae como 1/r.</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/Frentes esféricos.png" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/Frentes esféricos.png" alt="Ilustración de frentes de onda esféricos y ley del inverso del cuadrado a distancias r y 2r" width="1672" height="941" class="media-img" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Frentes esféricos: al duplicar la distancia r, la potencia se reparte sobre un área 4 veces mayor.</figcaption></figure></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>5. Nivel sonoro en decibelios</summary><div class="mt-3 space-y-2 leading-relaxed"><p>El oído responde de 10⁻¹² W/m² (umbral de audición, <i>I</i>₀) a ≈ 1 W/m² (umbral de dolor): ¡12 órdenes de magnitud! Por eso usamos una escala logarítmica:</p><div class="my-3"><div class="eq border border-border">β = 10 log<sub>10</sub>(I / I₀)   [dB]</div><p class="mt-1 text-center text-sm text-muted-foreground">I₀ = 1.00 × 10⁻¹² W/m²</p></div><p>Multiplicar <i>I</i> por 10 suma 10 dB; por 2 suma ≈ 3 dB. Dos fuentes iguales no &quot;duplican los decibelios&quot;: se suman intensidades, no niveles.</p></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>6. ¿Cuándo y dónde aplica? Límites del modelo</summary><div class="mt-3 space-y-2 leading-relaxed"><ul class="list-disc space-y-1 pl-5"><li>Ondas armónicas (periódicas) de pequeña amplitud en un fluido ideal (ΔP ≪ P atmosférica).</li><li>El inverso del cuadrado exige fuente puntual, emisión isotrópica, espacio abierto y sin absorción. Falla en salas con eco, cerca de paredes o con fuentes extensas (campo cercano).</li><li>La escala dB mide intensidad física; la sonoridad percibida depende también de la frecuencia (curvas de Fletcher–Munson).</li><li>Aplicaciones: acústica de recintos, salud ocupacional, ecografía, diseño de altavoces.</li></ul></div></details></div><div class="rounded-3xl bg-card p-5 shadow-sm mt-6"><h3 class="mb-3 text-xl font-semibold">Escala de referencia</h3><div class="grid gap-2 sm:grid-cols-3 lg:grid-cols-6"><div class="rounded-2xl bg-m1 p-3 text-center"><p class="font-display text-xl font-bold">0 dB</p><p class="text-sm">Umbral de audición</p></div><div class="rounded-2xl bg-m1 p-3 text-center"><p class="font-display text-xl font-bold">30 dB</p><p class="text-sm">Susurro</p></div><div class="rounded-2xl bg-m1 p-3 text-center"><p class="font-display text-xl font-bold">60 dB</p><p class="text-sm">Conversación</p></div><div class="rounded-2xl bg-m1 p-3 text-center"><p class="font-display text-xl font-bold">90 dB</p><p class="text-sm">Tráfico pesado</p></div><div class="rounded-2xl bg-m1 p-3 text-center"><p class="font-display text-xl font-bold">120 dB</p><p class="text-sm">Umbral de dolor</p></div><div class="rounded-2xl bg-m1 p-3 text-center"><p class="font-display text-xl font-bold">150 dB</p><p class="text-sm">Avión a reacción cercano</p></div></div></div></div></section><section id="doppler" class="scroll-mt-24 py-12"><div class="rounded-[2rem] bg-m2 p-6 sm:p-10"><div class="mb-6 flex items-center gap-4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card text-3xl shadow-sm">🚑</span><div class="min-w-0"><p class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Módulo 2 · Serway 17.4</p><h2 class="text-3xl font-semibold sm:text-4xl">Efecto Doppler</h2></div></div><p class="mb-6 max-w-3xl text-lg">¿Por qué la sirena de una ambulancia suena más aguda al acercarse y más grave al alejarse? Porque el movimiento relativo cambia la frecuencia que percibimos.</p><div class="grid gap-4 lg:grid-cols-2"><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>1. ¿Qué es?</summary><div class="mt-3 space-y-2 leading-relaxed"><p>Es el cambio entre la frecuencia emitida <i>f</i> y la percibida <i>f′</i> cuando la fuente, el observador o ambos se mueven respecto al medio.</p></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>2. ¿Por qué ocurre?</summary><div class="mt-3 space-y-2 leading-relaxed"><p><b>Observador en movimiento:</b> al acercarse a la fuente &quot;intercepta&quot; más frentes de onda por segundo; la rapidez relativa de la onda es v + v<sub>O</sub>, pero λ no cambia.</p><p><b>Fuente en movimiento:</b> la fuente persigue a sus propios frentes; delante se comprimen (λ′ menor) y detrás se estiran. Aquí cambia λ, no la rapidez de la onda en el medio.</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/Frentes comprimidos.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/Frentes comprimidos.jpg" alt="Diagrama de frentes de onda comprimidos delante de una fuente en movimiento y separados detrás" width="1200" height="896" class="media-img" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Frentes comprimidos delante de la fuente (tono agudo) y separados detrás (tono grave).</figcaption></figure></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>3. ¿Cómo se deduce?</summary><div class="mt-3 space-y-2 leading-relaxed"><p><b>Observador moviéndose</b> con v<sub>O</sub> hacia una fuente quieta: f′ = (v + v<sub>O</sub>)/λ = f (v + v<sub>O</sub>)/v.</p><p><b>Fuente moviéndose</b> con v<sub>S</sub> hacia el observador: en un periodo T avanza v<sub>S</sub>T, así λ′ = λ − v<sub>S</sub>/f y f′ = v/λ′ = f v/(v − v<sub>S</sub>).</p><p>Combinando ambos efectos:</p><div class="my-3"><div class="eq border border-border">f′ = f · (v + v<sub>O</sub>) / (v − v<sub>S</sub>)</div><p class="mt-1 text-center text-sm text-muted-foreground">Ecuación general (Serway 17.13)</p></div></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>4. Convención de signos</summary><div class="mt-3 space-y-2 leading-relaxed"><ul class="list-disc space-y-1 pl-5"><li><b>v<sub>O</sub> &gt; 0</b> si el observador se mueve <b>hacia</b> la fuente; negativo si se aleja.</li><li><b>v<sub>S</sub> &gt; 0</b> si la fuente se mueve <b>hacia</b> el observador; negativo si se aleja.</li><li>Regla rápida: <b>acercarse ⇒ f′ aumenta</b>; alejarse ⇒ f′ disminuye.</li><li>Las velocidades se miden respecto al <b>medio</b> (el aire). Con viento, súmalo a v.</li></ul></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>5. Ondas de choque (v_S &gt; v)</summary><div class="mt-3 space-y-2 leading-relaxed"><p>Si la fuente supera la rapidez del sonido, los frentes se acumulan en un cono (cono de Mach):</p><div class="my-3"><div class="eq border border-border">sen θ = v / v<sub>S</sub></div><p class="mt-1 text-center text-sm text-muted-foreground">v_S / v es el número de Mach</p></div><p>La envolvente concentra mucha energía: es el &quot;estampido sónico&quot; de un avión supersónico o la estela en V de una lancha.</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/Cono de Mach.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/Cono de Mach.jpg" alt="Diagrama del cono de Mach formado por un avión supersónico con semiángulo θ" width="1200" height="896" class="media-img" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Cono de Mach: envolvente tangente a los frentes cuando la fuente supera la rapidez del sonido.</figcaption></figure></div></details><details class="group rounded-2xl bg-card p-4 shadow-sm open:shadow-md" open=""><summary class="cursor-pointer list-none font-display text-lg font-semibold"><span class="mr-2 inline-block transition-transform group-open:rotate-90">▸</span>6. ¿Cuándo aplica? Límites del modelo</summary><div class="mt-3 space-y-2 leading-relaxed"><ul class="list-disc space-y-1 pl-5"><li>Movimiento a lo largo de la línea que une fuente y observador. Si no, usa la componente de la velocidad sobre esa línea.</li><li>La fórmula diverge si v<sub>S</sub> → v; para v<sub>S</sub> ≥ v aplica el modelo de onda de choque.</li><li>Es asimétrica: no da lo mismo mover la fuente que el observador, porque el sonido necesita un medio. (La luz usa el Doppler relativista.)</li><li>Aplicaciones: radar de tránsito, ecografía Doppler del flujo sanguíneo, astronomía, murciélagos y sonar.</li></ul></div></details></div></div></section><section id="formulario" class="scroll-mt-24 py-12"><div class="rounded-[2rem] bg-m3 p-6 sm:p-10"><div class="mb-6 flex items-center gap-4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card text-3xl shadow-sm">📒</span><div class="min-w-0"><p class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Módulo 3</p><h2 class="text-3xl font-semibold sm:text-4xl">Formulario comentado</h2></div></div><p class="mb-6 max-w-3xl text-lg">Cada ecuación con su cuándo sí y su cuándo no. Toca una tarjeta para darle la vuelta.</p><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Amplitud de presión</p><p class="eq mt-2">ΔP_máx = ρ v ω s_máx</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Pasar de amplitud de desplazamiento a presión (o al revés).</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->Ondas de gran amplitud (no lineales).</p></details><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Intensidad (desplazamiento)</p><p class="eq mt-2">I = ½ ρ v ω² s_máx²</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Conoces s_máx, ω y el medio (ρ, v).</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->Sonido no periódico o con varias frecuencias sin descomponer.</p></details><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Intensidad (presión)</p><p class="eq mt-2">I = ΔP_máx² / (2ρv)</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Un micrófono mide amplitud de presión.</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->Si te dan ΔP eficaz (rms): entonces I = ΔP_rms²/(ρv).</p></details><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Definición de intensidad</p><p class="eq mt-2">I = 𝒫 / A</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Potencia sobre un área conocida (ventana, oído, pared).</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->Si la potencia no se reparte uniformemente sobre A.</p></details><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Inverso del cuadrado</p><p class="eq mt-2">I = 𝒫 / (4πr²)</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Fuente puntual, isotrópica, al aire libre.</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->Recintos con eco, fuentes lineales (I ∝ 1/r) o muy cerca de la fuente.</p></details><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Nivel sonoro</p><p class="eq mt-2">β = 10 log(I / I₀)</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Expresar o comparar sonidos en dB.</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->Para sumar fuentes: suma intensidades, no decibelios.</p></details><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Diferencia de niveles</p><p class="eq mt-2">β₂ − β₁ = 10 log(I₂/I₁) = 20 log(r₁/r₂)</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Comparar dos puntos o dos fuentes sin conocer 𝒫.</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->Si la fuente no es puntual.</p></details><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Doppler general</p><p class="eq mt-2">f′ = f (v + v_O)/(v − v_S)</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Fuente y/o observador en línea recta, v_S &lt; v.</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->v_S ≥ v, movimiento oblicuo sin proyectar, o luz.</p></details><details class="group rounded-3xl bg-card p-5 shadow-sm transition hover:-translate-y-1"><summary class="cursor-pointer list-none"><p class="text-sm font-bold uppercase tracking-wide text-muted-foreground">Ángulo de Mach</p><p class="eq mt-2">sen θ = v / v_S</p><p class="mt-2 text-center text-xs text-muted-foreground group-open:hidden">Ver cuándo usarla ▾</p></summary><p class="mt-3"><span class="font-bold text-ok">✔ Úsala:</span> <!-- -->Fuente supersónica (v_S &gt; v).</p><p class="mt-1"><span class="font-bold text-bad">✘ Evítala:</span> <!-- -->v_S ≤ v (no existe cono).</p></details></div><div class="rounded-3xl bg-card p-5 shadow-sm mt-6 text-sm"><b>Constantes útiles:</b> v(aire, 20 °C) = 343 m/s · ρ(aire) = 1.20 kg/m³ · I₀ = 1.00×10⁻¹² W/m² · v ≈ 331 + 0.6·T(°C) m/s · ω = 2πf</div></div></section><section id="laboratorios" class="scroll-mt-24 py-12"><div class="rounded-[2rem] bg-m4 p-6 sm:p-10"><div class="mb-6 flex items-center gap-4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card text-3xl shadow-sm">🧪</span><div class="min-w-0"><p class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Módulo 4</p><h2 class="text-3xl font-semibold sm:text-4xl">Prácticas de laboratorio</h2></div></div><p class="mb-6 max-w-3xl text-lg">Dos laboratorios con simulaciones que puedes manipular. Cada uno incluye su guía para replicarlo con equipo real.</p><div class="space-y-6"><div class="grid gap-3 md:grid-cols-2"><div class="rounded-3xl bg-card p-5 shadow-sm "><h4 class="mb-2 font-semibold">🎯 Objetivos</h4><ul class="list-disc space-y-1 pl-5"><li>Verificar que I ∝ 1/r² para una fuente puntual.</li><li>Relacionar intensidad y nivel sonoro en dB.</li><li>Estimar la potencia acústica de la fuente.</li></ul></div><div class="rounded-3xl bg-card p-5 shadow-sm "><h4 class="mb-2 font-semibold">🧰 Materiales</h4><ul class="list-disc space-y-1 pl-5"><li>Altavoz pequeño y generador de tonos (app de celular).</li><li>Sonómetro o app de decibelímetro.</li><li>Cinta métrica de 5 m.</li><li>Espacio abierto (patio) para evitar ecos.</li></ul></div><div class="rounded-3xl bg-card p-5 shadow-sm "><h4 class="mb-2 font-semibold">🪜 Procedimiento</h4><ol class="list-decimal space-y-1 pl-5"><li>Fija un tono de 1 kHz a volumen constante.</li><li>Mide β a r = 0.5, 1, 1.5, 2, 3 y 4 m sobre una línea recta.</li><li>Repite cada medición 3 veces y promedia.</li><li>Convierte β a I con I = I₀·10^(β/10).</li><li>Completa la tabla de datos.</li></ol></div><div class="rounded-3xl bg-card p-5 shadow-sm "><h4 class="mb-2 font-semibold">📈 Análisis</h4><ol class="list-decimal space-y-1 pl-5"><li>Grafica I vs 1/r²: debe ser una recta por el origen.</li><li>La pendiente es 𝒫/(4π): despeja la potencia.</li><li>Comprueba que al duplicar r, β cae ≈ 6 dB.</li><li>Discute fuentes de error: reflexiones, ruido de fondo, directividad.</li></ol></div></div><figure class="media-figure media-figure--lab"><div class="media-frame"><a href="./imagenes para el sofware/Montaje del laboratorio 1.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/Montaje del laboratorio 1.jpg" alt="Montaje experimental del laboratorio 1: altavoz sobre un banco, cinta métrica de 5 m y celular sonómetro" width="1376" height="768" class="media-img media-img--lab" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Montaje del laboratorio 1: altavoz sobre banco, cinta métrica extendida y sonómetro en varias posiciones.</figcaption></figure><div class="rounded-3xl bg-card p-5 shadow-sm "><h3 class="mb-1 text-2xl font-semibold">Laboratorio 1 · Ley del inverso del cuadrado</h3><p class="mb-4 text-muted-foreground">Arrastra el micrófono 🎤 para alejarlo o acercarlo al altavoz y registra tus mediciones.</p><svg viewBox="0 0 720 200" class="w-full touch-none select-none rounded-2xl bg-m1"><circle cx="60" cy="100" r="80" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="7"><animate attributeName="r" from="0" to="80" dur="1.2s" repeatCount="indefinite"></animate></circle><circle cx="60" cy="100" r="160" fill="none" stroke="currentColor" stroke-opacity="0.155" stroke-width="4"><animate attributeName="r" from="80" to="160" dur="1.2s" repeatCount="indefinite"></animate></circle><circle cx="60" cy="100" r="240" fill="none" stroke="currentColor" stroke-opacity="0.11333333333333333" stroke-width="3"><animate attributeName="r" from="160" to="240" dur="1.2s" repeatCount="indefinite"></animate></circle><circle cx="60" cy="100" r="320" fill="none" stroke="currentColor" stroke-opacity="0.0925" stroke-width="2.5"><animate attributeName="r" from="240" to="320" dur="1.2s" repeatCount="indefinite"></animate></circle><circle cx="60" cy="100" r="400" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="2.2"><animate attributeName="r" from="320" to="400" dur="1.2s" repeatCount="indefinite"></animate></circle><circle cx="60" cy="100" r="480" fill="none" stroke="currentColor" stroke-opacity="0.07166666666666666" stroke-width="2"><animate attributeName="r" from="400" to="480" dur="1.2s" repeatCount="indefinite"></animate></circle><circle cx="60" cy="100" r="560" fill="none" stroke="currentColor" stroke-opacity="0.06571428571428571" stroke-width="1.8571428571428572"><animate attributeName="r" from="480" to="560" dur="1.2s" repeatCount="indefinite"></animate></circle><circle cx="60" cy="100" r="640" fill="none" stroke="currentColor" stroke-opacity="0.06125" stroke-width="1.75"><animate attributeName="r" from="560" to="640" dur="1.2s" repeatCount="indefinite"></animate></circle><text x="60" y="112" font-size="40" text-anchor="middle">🔈</text><line x1="60" y1="170" x2="184" y2="170" stroke="currentColor" stroke-dasharray="6 6"></line><text x="122" y="190" font-size="14" text-anchor="middle" fill="currentColor">r = <!-- -->2.00<!-- --> m</text><g style="cursor:grab"><circle cx="184" cy="100" r="30" class="fill-card" stroke="currentColor"></circle><text x="184" y="112" font-size="32" text-anchor="middle">🎤</text></g></svg><div class="mt-4 grid gap-4 md:grid-cols-[1fr_auto]"><label class="block"><span class="font-semibold">Potencia de la fuente: <!-- -->0.50<!-- --> W</span><input type="range" min="0.01" max="2" step="0.01" class="w-full accent-primary" value="0.5"/><span class="font-semibold">Distancia: <!-- -->2.00<!-- --> m</span><input type="range" min="0.5" max="10" step="0.05" class="w-full accent-primary" value="2"/></label><div class="flex gap-3"><div class="rounded-2xl bg-m1 p-3 text-center"><p class="text-xs">Intensidad</p><p class="font-display text-xl font-bold">9.95e-3<!-- --> W/m²</p></div><div class="rounded-2xl bg-m3 p-3 text-center"><p class="text-xs">Nivel</p><p class="font-display text-xl font-bold">100.0<!-- --> dB</p></div></div></div><div class="mt-3 flex flex-wrap gap-2"><button class="rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground">➕ Registrar medición</button><button class="rounded-full border border-border px-4 py-2">Borrar tabla</button></div><div class="mt-4 overflow-x-auto rounded-2xl border border-border"><table class="w-full text-sm"><thead class="bg-muted"><tr><th class="p-2 text-left">#</th><th class="p-2 text-left">r (m)</th><th class="p-2 text-left">1/r² (m⁻²)</th><th class="p-2 text-left">I (W/m²)</th><th class="p-2 text-left">β (dB)</th><th class="p-2 text-left">I·r² (W)</th></tr></thead><tbody><tr><td colSpan="6" class="p-3 text-center text-muted-foreground">Sin mediciones todavía.</td></tr></tbody></table></div></div><div class="grid gap-3 md:grid-cols-2"><div class="rounded-3xl bg-card p-5 shadow-sm "><h4 class="mb-2 font-semibold">🎯 Objetivos</h4><ul class="list-disc space-y-1 pl-5"><li>Observar el aumento y disminución de f′ al acercarse y alejarse.</li><li>Comprobar la ecuación f′ = f·v/(v − v_S).</li><li>Identificar la formación del cono de Mach.</li></ul></div><div class="rounded-3xl bg-card p-5 shadow-sm "><h4 class="mb-2 font-semibold">🧰 Materiales</h4><ul class="list-disc space-y-1 pl-5"><li>Zumbador de frecuencia fija (o celular) atado a una cuerda.</li><li>Segundo celular con app de análisis espectral (FFT).</li><li>Cronómetro y cinta métrica.</li><li>Opcional: carrito sobre riel.</li></ul></div><div class="rounded-3xl bg-card p-5 shadow-sm "><h4 class="mb-2 font-semibold">🪜 Procedimiento</h4><ol class="list-decimal space-y-1 pl-5"><li>Registra la frecuencia del zumbador en reposo (f).</li><li>Haz girar el zumbador en círculo de radio R con periodo T medido.</li><li>Calcula v_S = 2πR/T.</li><li>Graba con la app FFT las frecuencias máxima y mínima.</li><li>Repite para tres rapideces distintas.</li></ol></div><div class="rounded-3xl bg-card p-5 shadow-sm "><h4 class="mb-2 font-semibold">📈 Análisis</h4><ol class="list-decimal space-y-1 pl-5"><li>Compara f′_máx y f′_mín con las predicciones teóricas.</li><li>Calcula el error porcentual.</li><li>Explica por qué f′_máx − f ≠ f − f′_mín.</li><li>Con la simulación, halla v_S para un ángulo de Mach de 30°.</li></ol></div></div><figure class="media-figure media-figure--lab"><div class="media-frame"><a href="./imagenes para el sofware/Montaje del laboratorio 2.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/Montaje del laboratorio 2.jpg" alt="Montaje experimental del laboratorio 2: zumbador girando con cuerda y celular grabando con analizador FFT" width="1376" height="768" class="media-img media-img--lab" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Montaje del laboratorio 2: zumbador en movimiento circular con cuerda y registro con app FFT.</figcaption></figure><div class="rounded-3xl bg-card p-5 shadow-sm "><h3 class="mb-1 text-2xl font-semibold">Laboratorio 2 · Efecto Doppler y onda de choque</h3><p class="mb-4 text-muted-foreground">Arrastra al observador 🧍 a cualquier lugar. Sube la rapidez de la ambulancia por encima de 343 m/s para ver el cono de Mach.</p><canvas width="760" height="300" class="w-full touch-none cursor-grab rounded-2xl bg-m2"></canvas><div class="mt-4 grid gap-4 md:grid-cols-[1fr_auto]"><label class="block"><span class="font-semibold">Frecuencia emitida f: <!-- -->500<!-- --> Hz</span><input type="range" min="100" max="1000" step="10" class="w-full accent-primary" value="500"/><span class="font-semibold">Rapidez de la fuente v<sub>S</sub>: <!-- -->100<!-- --> m/s (Mach <!-- -->0.29<!-- -->)</span><input type="range" min="0" max="600" step="5" class="w-full accent-primary" value="100"/></label><div class="flex gap-3"><div class="rounded-2xl bg-m2 p-3 text-center"><p class="text-xs">f′ percibida</p><p class="font-display text-xl font-bold">500 Hz</p></div><div class="rounded-2xl bg-m3 p-3 text-center"><p class="text-xs">Ángulo de Mach</p><p class="font-display text-xl font-bold">—</p></div></div></div><button class="mt-3 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground">➕ Registrar medición</button><div class="mt-4 overflow-x-auto rounded-2xl border border-border"><table class="w-full text-sm"><thead class="bg-muted"><tr><th class="p-2 text-left">#</th><th class="p-2 text-left">v_S (m/s)</th><th class="p-2 text-left">Posición</th><th class="p-2 text-left">f (Hz)</th><th class="p-2 text-left">f′ medida (Hz)</th><th class="p-2 text-left">f′/f</th></tr></thead><tbody><tr><td colSpan="6" class="p-3 text-center text-muted-foreground">Sin mediciones todavía.</td></tr></tbody></table></div></div></div></div></section><section id="ejercicios" class="scroll-mt-24 py-12"><div class="rounded-[2rem] bg-m5 p-6 sm:p-10"><div class="mb-6 flex items-center gap-4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card text-3xl shadow-sm">✏️</span><div class="min-w-0"><p class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Módulo 5</p><h2 class="text-3xl font-semibold sm:text-4xl">Ejercicios resueltos y propuestos</h2></div></div><p class="mb-6 max-w-3xl text-lg">Revela la solución paso a paso. En los propuestos, intenta primero; la pista llega cuando la pidas.</p><div class="grid gap-4 lg:grid-cols-3"><div class="rounded-3xl bg-card p-5 shadow-sm "><p class="text-sm font-bold text-muted-foreground">Resuelto <!-- -->1</p><h3 class="text-xl font-semibold">Amplitudes en el umbral de dolor</h3><p class="my-2">La intensidad máxima tolerable es 1.00 W/m² para f = 1000 Hz. Halla ΔP_máx y s_máx en aire (ρ = 1.20 kg/m³, v = 343 m/s).</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/ejercicio resuelto 1.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/ejercicio resuelto 1.jpg" alt="Diagrama del ejercicio resuelto 1: tímpano bajo presión oscilante ΔP y gráfica de desplazamiento s(t)" width="378" height="852" class="media-img media-img--portrait" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Presión oscilante ΔP sobre el tímpano y gráfica s(t).</figcaption></figure><ol class="list-decimal space-y-2 pl-5"></ol><button class="mt-3 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-40">Mostrar paso 1 de 4</button></div><div class="rounded-3xl bg-card p-5 shadow-sm "><p class="text-sm font-bold text-muted-foreground">Resuelto <!-- -->2</p><h3 class="text-xl font-semibold">Altavoz en un concierto</h3><p class="my-2">Un altavoz puntual de 0.80 W emite isotrópicamente. ¿Cuál es el nivel sonoro a 3.0 m y a qué distancia el nivel es 70 dB?</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/ejercicio resuelto 2.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/ejercicio resuelto 2.jpg" alt="Diagrama del ejercicio resuelto 2: altavoz central y oyentes a 3.0 m y a 79.8 m con círculos concéntricos" width="378" height="843" class="media-img media-img--portrait" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Altavoz central con oyentes a 3 m y a la distancia para 70 dB.</figcaption></figure><ol class="list-decimal space-y-2 pl-5"></ol><button class="mt-3 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-40">Mostrar paso 1 de 3</button></div><div class="rounded-3xl bg-card p-5 shadow-sm "><p class="text-sm font-bold text-muted-foreground">Resuelto <!-- -->3</p><h3 class="text-xl font-semibold">Sirena que se cruza contigo</h3><p class="my-2">Una ambulancia emite 560 Hz y viaja a 33.5 m/s. Tú vas en sentido contrario a 24.6 m/s. ¿Qué frecuencia oyes antes y después de cruzarse? (v = 343 m/s)</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/ejercicio resuelto 3.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/ejercicio resuelto 3.jpg" alt="Diagrama del ejercicio resuelto 3: ambulancia y automóvil antes y después de cruzarse en carretera" width="379" height="836" class="media-img media-img--portrait" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Ambulancia y automóvil con vectores de velocidad antes y después del cruce.</figcaption></figure><ol class="list-decimal space-y-2 pl-5"></ol><button class="mt-3 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-40">Mostrar paso 1 de 4</button></div></div><div class="mt-6 grid gap-4 lg:grid-cols-3"><div class="rounded-3xl bg-card p-5 shadow-sm "><p class="text-sm font-bold text-muted-foreground">Propuesto <!-- -->1</p><h3 class="text-xl font-semibold">Dos máquinas</h3><p class="my-2">Una máquina produce 80 dB. ¿Qué nivel producen dos máquinas idénticas funcionando juntas?</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/ejercicio propuesto 1.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/ejercicio propuesto 1.jpg" alt="Ilustración del ejercicio propuesto 1: dos máquinas de 80 dB cada una medidas con un sonómetro" width="456" height="750" class="media-img media-img--portrait" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Dos máquinas idénticas de 80 dB medidas con sonómetro.</figcaption></figure><div class="flex flex-wrap gap-2"><button class="rounded-full border border-border px-4 py-2">💡 Pista</button><button class="rounded-full border border-border px-4 py-2">🔑 Respuesta</button></div></div><div class="rounded-3xl bg-card p-5 shadow-sm "><p class="text-sm font-bold text-muted-foreground">Propuesto <!-- -->2</p><h3 class="text-xl font-semibold">Murciélago cazador</h3><p class="my-2">Un murciélago vuela a 5.0 m/s y emite 40.0 kHz hacia una polilla que huye a 3.0 m/s. ¿Qué frecuencia recibe la polilla?</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/ejercicio propuesto 2.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/ejercicio propuesto 2.jpg" alt="Ilustración del ejercicio propuesto 2: murciélago emitiendo ultrasonido hacia una polilla en vuelo" width="452" height="739" class="media-img media-img--portrait" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Murciélago persiguiendo una polilla con ondas ultrasónicas comprimidas.</figcaption></figure><div class="flex flex-wrap gap-2"><button class="rounded-full border border-border px-4 py-2">💡 Pista</button><button class="rounded-full border border-border px-4 py-2">🔑 Respuesta</button></div></div><div class="rounded-3xl bg-card p-5 shadow-sm "><p class="text-sm font-bold text-muted-foreground">Propuesto <!-- -->3</p><h3 class="text-xl font-semibold">Jet supersónico</h3><p class="my-2">Un avión vuela a Mach 1.5 a 8 000 m de altura. ¿Cuál es el semiángulo del cono y cuánto tarda en oírse el estampido después de pasar sobre ti?</p><figure class="media-figure"><div class="media-frame"><a href="./imagenes para el sofware/ejercicio propuesto 3.jpg" target="_blank" rel="noopener" class="media-link" title="Abrir imagen en tamaño completo"><img src="./imagenes para el sofware/ejercicio propuesto 3.jpg" alt="Diagrama del ejercicio propuesto 3: avión supersónico a Mach 1.5, altura h y cono de Mach" width="441" height="745" class="media-img media-img--portrait" loading="lazy" decoding="async"></a></div><figcaption class="media-caption">Avión a Mach 1.5 a altura h con el cono de Mach tocando al observador.</figcaption></figure><div class="flex flex-wrap gap-2"><button class="rounded-full border border-border px-4 py-2">💡 Pista</button><button class="rounded-full border border-border px-4 py-2">🔑 Respuesta</button></div></div></div></div></section><section id="evaluacion" class="scroll-mt-24 py-12"><div class="rounded-[2rem] bg-m6 p-6 sm:p-10"><div class="mb-6 flex items-center gap-4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card text-3xl shadow-sm">🏅</span><div class="min-w-0"><p class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Módulo 6</p><h2 class="text-3xl font-semibold sm:text-4xl">Banco evaluativo</h2></div></div><p class="mb-6 max-w-3xl text-lg">Practica con pistas graduales en Modo Aprendizaje o ponte a prueba en Modo Evaluación.</p><div class="mb-4 inline-flex rounded-full bg-card p-1 shadow-sm"><button class="rounded-full px-4 py-2 font-semibold bg-primary text-primary-foreground">🌱 Modo Aprendizaje</button><button class="rounded-full px-4 py-2 font-semibold ">📝 Modo Evaluación</button></div><div class="rounded-3xl bg-card p-5 shadow-sm "><div class="mb-2 flex items-center justify-between gap-2 text-sm"><span class="rounded-full bg-m6 px-3 py-1 font-semibold">Conceptual</span><span>Pregunta <!-- -->1<!-- --> / <!-- -->8</span></div><h3 class="mb-4 text-xl font-semibold">Si te alejas al doble de distancia de una fuente puntual, la intensidad…</h3><div class="grid gap-2 sm:grid-cols-2"><button class="rounded-2xl border-2 p-3 text-left transition border-border hover:bg-muted">Se reduce a la mitad</button><button class="rounded-2xl border-2 p-3 text-left transition border-border hover:bg-muted">Se reduce a la cuarta parte</button><button class="rounded-2xl border-2 p-3 text-left transition border-border hover:bg-muted">No cambia</button><button class="rounded-2xl border-2 p-3 text-left transition border-border hover:bg-muted">Se reduce 6 veces</button></div><div class="mt-4 flex flex-wrap gap-2"><button class="rounded-full border border-border px-4 py-2 disabled:opacity-40">Pedir pista (<!-- -->0<!-- -->/<!-- -->2<!-- -->)</button><button disabled="" class="rounded-full border border-border px-4 py-2 disabled:opacity-40">◀ Anterior</button><button class="rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-40">Siguiente ▶</button></div></div></div></section><section id="juegos" class="scroll-mt-24 py-12"><div class="rounded-[2rem] bg-m3 p-6 sm:p-10"><div class="mb-6 flex items-center gap-4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card text-3xl shadow-sm">🎮</span><div class="min-w-0"><p class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Zona de juego</p><h2 class="text-3xl font-semibold sm:text-4xl">Minijuego: Onda de Choque</h2></div></div><p class="mb-6 max-w-3xl text-lg">Salta, lanza ondas y silencia al ruido. Cruza tres mundos aplicando la intensidad del sonido y el efecto Doppler.</p><div class="mb-3 flex justify-end"><a href="./Ondas Sonoras · Intensidad y Efecto Doppler_files/onda-de-choque.html" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 font-semibold shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2 h-4 w-4" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg>Abrir en pantalla completa</a></div><div class="overflow-hidden rounded-3xl border-4 border-card shadow-md"><iframe data-sync-theme="true" src="./Ondas Sonoras · Intensidad y Efecto Doppler_files/onda-de-choque.html" title="Minijuego Onda de Choque" class="w-full h-[820px] bg-card" allow="autoplay; fullscreen"></iframe></div><div class="rounded-3xl bg-card p-5 shadow-sm mt-6 flex flex-col items-center gap-2 border-2 border-dashed border-ring text-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2 lucide-gamepad-2 h-10 w-10 text-muted-foreground" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg><h3 class="text-xl font-semibold">Espacio para tu próximo minijuego</h3><p class="text-muted-foreground">Este módulo está listo para incrustar otro juego educativo cuando lo tengas.</p></div></div></section><section id="original" class="scroll-mt-24 py-12"><div class="rounded-[2rem] bg-m2 p-6 sm:p-10"><div class="mb-6 flex items-center gap-4"><span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card text-3xl shadow-sm">🧭</span><div class="min-w-0"><p class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Recurso original</p><h2 class="text-3xl font-semibold sm:text-4xl">Ondas sonoras: intensidad y efecto Doppler</h2></div></div><p class="mb-6 max-w-3xl text-lg">Tu recurso interactivo original, completo y sin cambios en su contenido.</p><div class="mb-3 flex justify-end"><a href="./Ondas Sonoras · Intensidad y Efecto Doppler_files/ondas-sonoras.html" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 font-semibold shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2 h-4 w-4" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg>Abrir aparte</a></div><div class="overflow-hidden rounded-3xl border-4 border-card shadow-md"><iframe data-sync-theme="true" src="./Ondas Sonoras · Intensidad y Efecto Doppler_files/ondas-sonoras.html" title="Ondas sonoras: intensidad y efecto Doppler" class="w-full h-[900px] bg-card" allow="autoplay; fullscreen"></iframe></div></div></section></main><footer class="py-10 text-center text-sm text-muted-foreground">Basado en Serway &amp; Jewett, Física para ciencias e ingeniería, 7.ª ed., cap. 17.</footer></div><script>(function(a,f){let l;try{l=JSON.parse(sessionStorage.getItem(a)||"{}")}catch{return}const n=l?.[f||history.state?.__TSR_key];let c=!1;for(const t in n){const e=n[t],o=e?.scrollX,s=e?.scrollY;if(Number.isFinite(o)&&Number.isFinite(s)){if(t==="window")scrollTo(o,s),c=!0;else if(t)try{const r=document.querySelector(t);r&&(r.scrollLeft=o,r.scrollTop=s)}catch{}}}if(c)return;const i=location.hash.slice(1);if(i){const t=history.state?.__hashScrollIntoViewOptions??!0;if(t){const e=document.getElementById(i);e&&e.scrollIntoView(t)}return}scrollTo(0,0)})("tsr-scroll-restoration-v1_3");document.currentScript.remove()</script><!--/$--><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-DPelYZ9P.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-DPelYZ9P.js"}}]},"/":$R[8]={preloads:$R[9]=["/assets/routes-AmdmHVDn.js"]}}},matches:$R[10]=[$R[11]={i:"__root__#",u:1796145927718,s:"success",ssr:!0},$R[12]={i:"##",u:1796145927718,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script>
+<aside
+	id="lovable-badge"
+	role="complementary"
+	dir="ltr"
+	lang="en"
+	aria-label="Edit with Lovable">
+	<a
+		id="lovable-badge-cta" 
+		target="_blank" 
+		href="https://lovable.dev/projects/lovp_6w3xnm6g7z95kavjwfwxnt28m7?utm_source=lovable-badge"
+		rel="noopener nofollow"
+		aria-label="Edit with Lovable">
+		<span id="lovable-badge-text">Edit with</span>
+		<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
+  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"/>
+  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"/>
+  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"/>
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
+      <stop offset=".106" stop-color="#FE7B02"/>
+      <stop offset=".394" stop-color="#FE3F21"/>
+      <stop offset=".608" stop-color="#F858BC"/>
+      <stop offset=".929" stop-color="#575ECF"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+</span>
+	</a>
+	
+	<span id="lovable-badge-divider" aria-hidden="true"></span>
+	
+	<button 
+		id="lovable-badge-close"
+		aria-label="Dismiss"
+		title="Dismiss"
+		type="button">
+		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"/>
+		</svg>
+	</button>
+</aside>
+<script>
+	(() => {
+		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
+			const badge = document.querySelector('#lovable-badge');
+			if (badge) {
+				badge.style.display = 'none';
+			}
+			return;
+		}
+
+		const closeButton = document.querySelector('#lovable-badge-close');
+		if (closeButton) {
+			closeButton.addEventListener('click', function(event) {
+				event.preventDefault();
+				event.stopPropagation();
+				const badge = document.querySelector('#lovable-badge');
+				if (badge) {
+					badge.classList.add('closing');
+					setTimeout(function() {
+						if (badge) {
+							badge.style.display = 'none';
+						}
+					}, 240);
+				}
+			});
+		}
+	})();
+</script>
+<script defer src="./Ondas Sonoras · Intensidad y Efecto Doppler_files/app-local.js"></script>
+</body></html>
